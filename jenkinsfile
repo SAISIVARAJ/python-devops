@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Code checked out from GitHub'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                bat 'docker build -t python-demo .'
+            }
+        }
+
+        stage('Docker Run') {
+            steps {
+                bat 'docker run --rm python-demo'
+            }
+        }
+    }
+}
